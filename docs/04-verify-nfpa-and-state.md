@@ -229,7 +229,7 @@ A useful exercise is to write the drill, then ask AI to attack the language:
 
 > Here is a drill plan. Find every sentence that could be read as a promise of certification, standards compliance, or guaranteed competence. Rewrite those sentences to describe only what participants will practice. Do not add new safety requirements; list any safety gaps separately for our training officer.
 
-Then take the rewritten plan to the person who will run the drill. If the plan claims something the department cannot prove, cut it. A plain, accurate drill plan protects everyone.
+Then take the rewritten plan to the person who will run the drill. If the plan claims something the department cannot prove, cut it. A plain, accurate drill plan protects everyone. The [no-overclaim drill audit](../templates/no-overclaim-drill-audit.md) gives the reviewer a one-page sign-off with the five markers and a wording-swap table.
 
 ## Medical education, not medical advice
 

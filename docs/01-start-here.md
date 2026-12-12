@@ -15,6 +15,7 @@ AI is good at:
 - Turning a list of topics into a week-by-week study plan.
 - Turning a rough drill idea into a timed outline with discussion questions.
 - Turning a grant budget into a plain-English narrative paragraph.
+- Turning de-identified run notes into a clearer, neutral narrative without changing the facts.
 - Turning a flyer idea into three versions at different reading levels.
 - Turning a rambling group-chat thread into a short meeting agenda.
 - Explaining a confusing sentence in a state form in simpler language, so you can then go read the actual form.
@@ -28,6 +29,7 @@ AI is not good at:
 - Replacing a physician, nurse, attorney, accountant, or your chief.
 - Making a patient-care decision.
 - Guaranteeing that a grant narrative meets a funder's current scoring rubric.
+- Deciding what belongs in a run report or adding clinical details you did not provide.
 
 The practical rule is simple: **let AI draft, let a human verify, and let the official source decide.** If you remember only one sentence from this manual, remember that one.
 
@@ -68,7 +70,7 @@ Here is the difference.
 
 Unsafe request:
 
-> "Write a run report narrative for patient John Smith, DOB 4/12/1958, who fell at 122 Oak Street and was transported to Memorial Hospital with chest pain."
+> "Write a run report narrative using the patient's full name, date of birth, home address, and the receiving hospital, with the details from this run."
 
 Safe request:
 
@@ -271,4 +273,4 @@ If those four things are true, you can stop. Perfection is not the standard. A c
 - [ ] I printed the training log and drill plan from `templates/`.
 - [ ] I know the next chapter: `docs/02-training-and-drills.md`.
 
-Continue to [Training Hours, Study Plans, and Drill Nights](02-training-and-drills.md).
+Continue to [Training Hours, Study Plans, and Drill Nights](02-training-and-drills.md). When you are ready to work on run report wording, open [Run Reports: Faster Drafts, Same Facts](05-run-reports.md).

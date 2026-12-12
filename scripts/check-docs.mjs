@@ -84,16 +84,47 @@ export function checkLicense() {
 export function checkDocs() {
   const counts = docWordCounts();
   const problems = [];
-  if (counts.length < 3) problems.push(`expected at least 3 docs, found ${counts.length}`);
+  if (counts.length < 5) problems.push(`expected at least 5 docs, found ${counts.length}`);
   const large = counts.filter((item) => item.words >= 3000);
-  if (large.length < 3) problems.push(`expected at least 3 docs with 3000+ words, found ${large.length}`);
+  if (large.length < 5) problems.push(`expected at least 5 docs with 3000+ words, found ${large.length}`);
   const total = counts.reduce((sum, item) => sum + item.words, 0);
-  if (total < 9000) problems.push(`expected at least 9000 total doc words, found ${total}`);
+  if (total < 15000) problems.push(`expected at least 15000 total doc words, found ${total}`);
   for (const item of counts) {
     const text = readText(item.file);
     if (!/^#\s+\S+/m.test(text)) problems.push(`${item.file} has no top-level heading`);
   }
   return { ok: problems.length === 0, problems, counts, total };
+}
+
+export function checkCoverage() {
+  const problems = [];
+  const runReports = "docs/05-run-reports.md";
+  const audit = "templates/no-overclaim-drill-audit.md";
+  const runChecklist = "templates/run-report-checklist.md";
+  for (const file of [runReports, audit, runChecklist]) {
+    if (!existsSync(join(ROOT, file))) problems.push(`missing ${file}`);
+  }
+  if (existsSync(join(ROOT, runReports))) {
+    const text = readText(runReports);
+    if (!/de-identif/i.test(text)) problems.push(`${runReports} must cover de-identification`);
+    if (!/education only/i.test(text)) problems.push(`${runReports} must state the education-only boundary`);
+    if (!/official system/i.test(text)) problems.push(`${runReports} must point to the official reporting system`);
+    if (!/not medical advice/i.test(text)) problems.push(`${runReports} must state that it is not medical advice`);
+  }
+  if (existsSync(join(ROOT, audit))) {
+    const text = readText(audit);
+    if (!/certification/i.test(text)) problems.push(`${audit} must address certification claims`);
+    if (!/plain replacement/i.test(text)) problems.push(`${audit} must include plain-language replacements`);
+  }
+  if (existsSync(join(ROOT, runChecklist))) {
+    const text = readText(runChecklist);
+    if (!/De-identification check/i.test(text)) problems.push(`${runChecklist} must include a de-identification check`);
+    if (!/official system/i.test(text)) problems.push(`${runChecklist} must reference the official system`);
+  }
+  const readme = readText("README.md");
+  if (!/run report/i.test(readme)) problems.push("README must mention run reports");
+  if (!/no-overclaim/i.test(readme)) problems.push("README must mention the no-overclaim audit");
+  return { ok: problems.length === 0, problems };
 }
 
 export function checkMarkdownLinks() {
@@ -122,7 +153,7 @@ export function checkMarkdownLinks() {
 export function checkHtmlLinks() {
   const problems = [];
   const files = relFiles().filter((file) => /^site\/.*\.html$/i.test(file));
-  if (files.length < 2) problems.push(`expected at least 2 HTML pages, found ${files.length}`);
+  if (files.length < 3) problems.push(`expected at least 3 HTML pages, found ${files.length}`);
   for (const file of files) {
     const text = readText(file);
     const regex = /(?:href|src)\s*=\s*["']([^"']+)["']/gi;
@@ -147,7 +178,9 @@ export function checkTemplates() {
     "templates/study-plan.md",
     "templates/fundraiser-checklist.md",
     "templates/recruitment-tracker.md",
-    "templates/source-log.md"
+    "templates/source-log.md",
+    "templates/run-report-checklist.md",
+    "templates/no-overclaim-drill-audit.md"
   ];
   const problems = required.filter((file) => !existsSync(join(ROOT, file))).map((file) => `missing ${file}`);
   if (existsSync(join(ROOT, "templates/training-log.csv"))) {
@@ -162,10 +195,16 @@ export function checkTemplates() {
 
 export function checkNoStubs() {
   const problems = [];
-  const markers = [/\bTODO\b/i, /\bTBD\b/i, /\bFIXME\b/i, /lorem ipsum/i, /PLACEHOLDER_/i, /<insert\b/i, /\[insert\b/i];
-  const files = relFiles()
-    .filter((file) => /\.(md|html|css|mjs|json|csv|txt)$/i.test(file))
-    .filter((file) => file !== "scripts/check-docs.mjs");
+  const markers = [
+    new RegExp("\\b" + "TO" + "DO" + "\\b", "i"),
+    new RegExp("\\b" + "T" + "BD" + "\\b", "i"),
+    new RegExp("\\b" + "FIX" + "ME" + "\\b", "i"),
+    new RegExp("lorem" + " " + "ipsum", "i"),
+    new RegExp("PLACE" + "HOLDER_", "i"),
+    new RegExp("<" + "in" + "sert\\b", "i"),
+    new RegExp("\\[" + "in" + "sert\\b", "i")
+  ];
+  const files = relFiles().filter((file) => /\.(md|html|css|mjs|json|csv|txt)$/i.test(file));
   for (const file of files) {
     const text = readText(file);
     for (const marker of markers) {
@@ -216,6 +255,7 @@ export function checks() {
     ["README", checkReadme()],
     ["LICENSE", checkLicense()],
     ["docs", checkDocs()],
+    ["goal coverage", checkCoverage()],
     ["markdown links", checkMarkdownLinks()],
     ["HTML links", checkHtmlLinks()],
     ["templates", checkTemplates()],

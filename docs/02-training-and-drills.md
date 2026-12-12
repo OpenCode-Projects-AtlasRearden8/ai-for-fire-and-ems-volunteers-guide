@@ -146,6 +146,18 @@ A prompt to pressure-test a draft:
 
 Run that prompt before you post the drill. It is a cheap way to catch language that sounds impressive but says more than you can support.
 
+A few common swaps make the habit concrete:
+
+| Overclaim | Plain, defensible wording |
+| --- | --- |
+| "This drill certifies members." | "Members practice the skill and the training officer documents attendance." |
+| "Meets NFPA requirements." | "The training officer checks this outline against the edition our department adopted." |
+| "Members will master the skill." | "Members complete two rotations and one scenario." |
+| "This makes the department compliant." | "This drill adds practice hours to the training file." |
+| "Guaranteed safe technique." | "The safety brief covers hazards and stop-the-line authority." |
+
+Use the printable [no-overclaim drill audit](../templates/no-overclaim-drill-audit.md) when a drill will be reviewed by an officer or kept as a record. It turns the five markers into a sign-off page and gives the reviewer a place to note wording changes.
+
 ## Tabletop and discussion drills
 
 Not every drill needs apparatus. A tabletop drill can be run in a classroom, a bay, or a kitchen, and it is useful when weather, staffing, or equipment limits the hands-on options. The format:
