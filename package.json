@@ -1,0 +1,29 @@
+{
+  "name": "ai-for-fire-and-ems-volunteers-guide",
+  "version": "1.0.0",
+  "description": "A plain-English, education-only manual that helps volunteer firefighters and EMTs use AI for study plans, drill planning, grants, flyers, fundraising, recruitment, and verifying NFPA/state guidance.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "check": "node scripts/check-docs.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "volunteer-firefighter",
+    "ems",
+    "emt",
+    "fire-department",
+    "training-log",
+    "drill-planning",
+    "grant-writing",
+    "ai-education",
+    "beginner-guide"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
